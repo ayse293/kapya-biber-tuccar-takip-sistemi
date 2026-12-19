@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --biber-koyu: #6b1116;
+    --biber-ana: #9e1b24;
+    --biber-acik: #fff1f2;
+    --gece: #0b1120;
+    --komur: #1e293b;
+    --gri-metin: #475569;
+    --cizgi: #e2e8f0;
+    --zemin: #f4f6fa;
+}
+
+body {
+    background:
+        radial-gradient(circle at 12% 0%, rgba(158, 27, 36, 0.08), transparent 36%),
+        radial-gradient(circle at 90% 10%, rgba(15, 23, 42, 0.06), transparent 40%),
+        var(--zemin);
+    color: var(--komur);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.navbar-kapya {
+    background: linear-gradient(125deg, var(--gece) 0%, #2a090d 58%, var(--biber-koyu) 100%);
+    padding: 0.8rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    font-size: 1.22rem;
+}
+
+.navbar-kapya .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    font-size: 0.92rem;
+    border-radius: 10px;
+    padding: 0.52rem 1rem !important;
+    transition: all 0.18s ease;
+}
+
+.navbar-kapya .nav-link:hover,
+.navbar-kapya .nav-link.active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.hero-banner {
+    background: linear-gradient(135deg, var(--gece) 0%, #450c12 65%, var(--biber-ana) 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 1.9rem 2.2rem;
+    box-shadow: 0 18px 40px rgba(11, 17, 32, 0.16);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    pointer-events: none;
+}
+
+.card-modern {
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--cizgi);
+    border-radius: 18px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.045);
+}
+
+.kart-ozet {
+    background: #fff;
+    border: 1px solid var(--cizgi);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.kart-ozet:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.08);
+    border-color: #cbd5e1;
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.icon-blue { background: #eef4ff; color: #1d4ed8; }
+.icon-red { background: #fff1f2; color: #be123c; }
+.icon-amber { background: #fffbeb; color: #b45309; }
+.icon-green { background: #ecfdf5; color: #047857; }
+
+.musteri-item {
+    cursor: pointer;
+    border: 1px solid var(--cizgi);
+    border-radius: 12px;
+    background: #fff;
+    transition: all 0.16s ease;
+}
+
+.musteri-item:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    transform: translateX(2px);
+}
+
+.musteri-item.aktif {
+    background: var(--biber-acik);
+    border-color: var(--biber-ana);
+    color: var(--biber-koyu);
+    font-weight: 700;
+}
+
+.table > thead > tr > th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--gri-metin);
+    font-weight: 700;
+    padding: 0.95rem 1.05rem;
+    border-bottom: 1px solid var(--cizgi);
+    background: #f8fafc;
+}
+
+.table > tbody > tr > td {
+    padding: 0.92rem 1.05rem;
+    font-size: 0.93rem;
+    border-color: #f1f5f9;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border-color: #cbd5e1;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--biber-ana);
+    box-shadow: 0 0 0 0.2rem rgba(158, 27, 36, 0.14);
+}
+
+footer {
+    background: var(--gece);
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+@media print {
+    .yazdir-gizle, nav, footer {
+        display: none !important;
+    }
+    body {
+        background: #fff !important;
+    }
+    .card-modern, .kart-ozet {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+    }
+}

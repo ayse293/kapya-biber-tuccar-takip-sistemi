@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genel Panel | Kapya Takip</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-kapya shadow-sm">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <span class="badge bg-danger rounded-pill px-2 py-1"><i class="bi bi-fire"></i></span>
+            <span>Kapya Takip</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto gap-1">
+                <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-grid-1x2 me-1"></i>Genel Panel</a></li>
+                <li class="nav-item"><a class="nav-link" href="musteriler.html"><i class="bi bi-people me-1"></i>Müşteriler & İşlemler</a></li>
+                <li class="nav-item"><a class="nav-link" href="raporlar.html"><i class="bi bi-journal-text me-1"></i>Raporlar</a></li>
+                <li class="nav-item"><a class="nav-link" href="sevkiyat.html"><i class="bi bi-truck me-1"></i>Sevkiyat & Fiyatlar</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">
+    <div class="hero-banner mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="badge bg-white text-dark fw-semibold mb-2">Günlük Cari & Alım Defteri</span>
+            <h1 class="h3 fw-bold mb-1">Kapya Biber Takip Paneli</h1>
+            <p class="text-white-50 mb-0">Alım miktarlarını, net tutarları ve Havale/Nakit çıkışlarını tek ekrandan takip edin.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="musteriler.html" class="btn btn-light fw-semibold px-3"><i class="bi bi-plus-lg me-1"></i>Yeni İşlem</a>
+            <a href="raporlar.html" class="btn btn-outline-light fw-semibold px-3"><i class="bi bi-file-earmark-spreadsheet me-1"></i>Raporlar</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="kart-ozet p-3 d-flex align-items-center gap-3">
+                <div class="icon-box icon-blue"><i class="bi bi-person-check"></i></div>
+                <div>
+                    <div class="text-muted small fw-medium">Kayıtlı Kişi</div>
+                    <div class="fs-4 fw-bold" id="ozetMusteri">0</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="kart-ozet p-3 d-flex align-items-center gap-3">
+                <div class="icon-box icon-red"><i class="bi bi-basket2-fill"></i></div>
+                <div>
+                    <div class="text-muted small fw-medium">Toplam Biber</div>
+                    <div class="fs-4 fw-bold text-danger" id="ozetKg">0 kg</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="kart-ozet p-3 d-flex align-items-center gap-3">
+                <div class="icon-box icon-amber"><i class="bi bi-hourglass-split"></i></div>
+                <div>
+                    <div class="text-muted small fw-medium">Ödenecek Bakiye</div>
+                    <div class="fs-4 fw-bold text-warning-emphasis" id="ozetBorc">0 TL</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+            <div class="kart-ozet p-3 d-flex align-items-center gap-3">
+                <div class="icon-box icon-green"><i class="bi bi-cash-stack"></i></div>
+                <div>
+                    <div class="text-muted small fw-medium">Yapılan Ödeme</div>
+                    <div class="fs-4 fw-bold text-success" id="ozetOdenen">0 TL</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card-modern p-3 h-100">
+                <h2 class="h6 fw-bold mb-3"><i class="bi bi-bar-chart-fill me-2 text-danger"></i>Alım ve Ödeme Karşılaştırması</h2>
+                <div style="position: relative; height: 270px;">
+                    <canvas id="finansChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card-modern h-100 overflow-hidden">
+                <div class="bg-white border-bottom d-flex justify-content-between align-items-center px-3 py-3">
+                    <h2 class="h6 mb-0 fw-bold"><i class="bi bi-clock-history me-2 text-secondary"></i>Son İşlemler</h2>
+                    <a href="raporlar.html" class="btn btn-sm btn-outline-secondary">Tümünü Gör</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Kişi</th>
+                                <th>Tür</th>
+                                <th>Detay</th>
+                                <th class="text-end">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sonIslemlerTablo"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="py-3 text-center">
+    <div class="container">Kapya Biber & Ödeme Takip Sistemi &copy; 2026</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+<script>
+    const ozet = genelOzetHesapla();
+    document.getElementById("ozetMusteri").textContent = ozet.musteriSayisi;
+    document.getElementById("ozetKg").textContent = `${ozet.toplamKg.toLocaleString("tr-TR")} kg`;
+    document.getElementById("ozetBorc").textContent = netTl(ozet.kalanBorc);
+    document.getElementById("ozetOdenen").textContent = netTl(ozet.toplamOdeme);
+
+    const tbody = document.getElementById("sonIslemlerTablo");
+    const sonIslemler = tumIslemleriGetir().slice(0, 6);
+
+    if (sonIslemler.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted py-4">Henüz kayıtlı işlem bulunmuyor.</td></tr>`;
+    } else {
+        tbody.innerHTML = sonIslemler.map(isl => {
+            const detay = isl.tur === "Kapya Biber Alımı"
+                ? `${isl.kg.toLocaleString("tr-TR")} kg × ${Math.round(isl.kgFiyat)} TL/kg`
+                : `${isl.odemeYontemi} — ${isl.kime}`;
+            const badge = isl.tur === "Kapya Biber Alımı"
+                ? `<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Alım</span>`
+                : `<span class="badge bg-success-subtle text-success border border-success-subtle">Ödeme</span>`;
+            return `
+                <tr>
+                    <td class="text-nowrap small text-muted">${isl.tarih}</td>
+                    <td class="fw-semibold">${isl.musteriAd}</td>
+                    <td>${badge}</td>
+                    <td class="small">${detay}</td>
+                    <td class="text-end fw-bold text-nowrap">${netTl(isl.tutar)}</td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    const liste = musteriOzetListesi();
+    new Chart(document.getElementById("finansChart"), {
+        type: "bar",
+        data: {
+            labels: liste.map(m => m.ad),
+            datasets: [
+                {
+                    label: "Alım (TL)",
+                    data: liste.map(m => m.alim),
+                    backgroundColor: "#9e1b24",
+                    borderRadius: 8
+                },
+                {
+                    label: "Ödeme (TL)",
+                    data: liste.map(m => m.odeme),
+                    backgroundColor: "#059669",
+                    borderRadius: 8
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+</script>
+</body>
+</html>
